@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödeme Sayfası</title>
+
+<!-- PayPal SDK -->
+<script src="https://www.paypal.com/sdk/js?client-id=ATBhbxstGc-sd4bQ3B4GQpPkWO8HeTYbbLAbU0qIGi4ZEt8bxgbAIIFNQSmkVCIZYj1YFWwsFbs31_ve&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #0d0d0d;
+        color: white;
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    /* Kar taneleri için canvas */
+    #snow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* Kart stili */
+    .card {
+        background: rgba(255,255,255,0.05);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.7);
+        max-width: 430px;
+        margin: 80px auto;
+        position: relative;
+        z-index: 1;
+        animation: pop 0.8s ease;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-10px) rotate(-1deg);
+        box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    h2 {
+        margin-bottom: 10px;
+        font-size: 26px;
+        text-shadow: 0 0 10px rgb(0,255,255); /* RGB mavi ton */
+    }
+
+    p {
+        opacity: 0.85;
+        font-size: 18px;
+    }
+
+    /* Telegram butonu */
+    .telegram-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 12px 25px;
+        background: #0088cc;
+        color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        text-decoration: none;
+        box-shadow: 0 0 10px #0088cc;
+        transition: all 0.3s ease;
+    }
+
+    .telegram-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 0 25px #00ffff;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Arka plan müziği -->
+<audio autoplay loop>
+  <source src="https://drive.google.com/uc?export=download&id=19TPiNbgAObVK4Ndx4kGNASvrqoh5JzKd" type="audio/mpeg">
+</audio>
+
+<canvas id="snow"></canvas>
+
+<div class="card">
+    <h2>Phantom 1 Haftalık Key</h2>
+    <p>Toplam: <strong>7.11 USD</strong></p>
+
+    <div id="paypal-container-XP4JRT5SSSLE8"></div>
+    
+    <a class="telegram-btn" href="https://t.me/standoff2hileturkiye" target="_blank">Telegram Grubuna Katıl</a>
+</div>
+
+<script>
+    // PayPal Hosted Button
+    paypal.HostedButtons({
+        hostedButtonId: "XP4JRT5SSSLE8",
+        style: {
+            shape: 'rect',
+            color: 'blue',
+            layout: 'vertical',
+            label: 'pay', // Buton yazısı
+        }
+    }).render("#paypal-container-XP4JRT5SSSLE8");
+
+    // Kar yağma efekti - dikey ve doğal
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+
+    let flakes = [];
+    function Flake() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.radius = Math.random() * 4 + 1;
+        this.speed = Math.random() * 1 + 0.5;
+        this.opacity = Math.random() * 0.5 + 0.3;
+    }
+    for(let i=0; i<200; i++){
+        flakes.push(new Flake());
+    }
+
+    function drawFlakes() {
+        ctx.clearRect(0,0,W,H);
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        for(let i=0; i<flakes.length; i++){
+            let f = flakes[i];
+            ctx.moveTo(f.x, f.y);
+            ctx.arc(f.x, f.y, f.radius, 0, Math.PI*2, true);
+        }
+        ctx.fill();
+        moveFlakes();
+    }
+
+    function moveFlakes() {
+        for(let i=0; i<flakes.length; i++){
+            let f = flakes[i];
+            f.y += f.speed;
+            if(f.y > H){
+                f.y = -5;
+                f.x = Math.random() * W;
+            }
+        }
+    }
+
+    function animate() {
+        drawFlakes();
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+    });
+</script>
+
+</body>
+</html>
